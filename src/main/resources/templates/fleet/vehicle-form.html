@@ -7,10 +7,10 @@
     <div th:replace="~{fragments/layout :: flash}"></div>
 
     <form method="post" th:action="${action}" class="card form" data-validate>
-        <div class="card-title"><h1 th:text="${pageTitle}">AÃ±adir vehÃ­culo</h1></div>
+        <div class="card-title"><h1 th:text="${pageTitle}">Añadir vehículo</h1></div>
 
         <th:block th:if="${error}"><div th:replace="~{fragments/layout :: formError(${error})}"></div></th:block>
-        <th:block th:if="${#lists.isEmpty(drivers)}"><div th:replace="~{fragments/layout :: formError('Primero registra un conductor: todo vehÃ­culo necesita uno.')}"></div></th:block>
+        <th:block th:if="${#lists.isEmpty(drivers)}"><div th:replace="~{fragments/layout :: formError('Primero registra un conductor: todo vehículo necesita uno.')}"></div></th:block>
         <input type="hidden" name="_csrf" th:value="${csrfToken}">
 
         <div class="form-grid cols-3">
@@ -31,10 +31,10 @@
 
         <div class="form-grid cols-2">
             <div>
-                <label for="year">AÃ±o</label>
+                <label for="year">Año</label>
                 <input id="year" name="year" type="number" required step="1" th:value="${form.year}"
-                       th:attr="min=${minYear},max=${maxYear},data-message-range=${'El aÃ±o debe estar entre ' + minYear + ' y ' + maxYear + '.'}"
-                       data-message-required="El aÃ±o es obligatorio.">
+                       th:attr="min=${minYear},max=${maxYear},data-message-range=${'El año debe estar entre ' + minYear + ' y ' + maxYear + '.'}"
+                       data-message-required="El año es obligatorio.">
             </div>
             <div>
                 <label for="capacity">Capacidad</label>
@@ -46,16 +46,16 @@
 
         <div class="form-grid cols-2">
             <div>
-                <label for="line">LÃ­nea</label>
+                <label for="line">Línea</label>
                 <div class="select-with-dot">
                     <span class="line-dot" id="lineDot" aria-hidden="true"></span>
-                    <select id="line" name="line" required data-message-required="Selecciona la lÃ­nea." data-line-select>
+                    <select id="line" name="line" required data-message-required="Selecciona la línea." data-line-select>
                         <option th:each="line : ${lines}" th:value="${line.name()}" th:text="${line.displayName}"
                                 th:attr="data-color=${line.hexCode}"
                                 th:selected="${line.name() == form.line}">Roja</option>
                     </select>
                 </div>
-                <p class="hint">Debe ser la misma lÃ­nea de la ruta asignada al conductor.</p>
+                <p class="hint">Debe ser la misma línea de la ruta asignada al conductor.</p>
             </div>
             <div>
                 <label for="driverId">Conductor</label>
@@ -69,7 +69,7 @@
 
         <div class="form-actions">
             <a href="/admin/vehicles" class="btn btn-outline">Cancelar</a>
-            <button type="submit" class="btn btn-primary" data-busy-text="Guardandoâ€¦">Guardar</button>
+            <button type="submit" class="btn btn-primary" data-busy-text="Guardando…">Guardar</button>
         </div>
     </form>
 </main>
